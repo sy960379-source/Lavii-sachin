@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Lavii ❤️</title>
+
+<style>
+:root{
+  --bg:#fff7fb;
+  --accent:#ff6b9a;
+  --accent-2:#ffd1e0;
+  --card:#ffffff;
+  --muted:#6b6b6b;
+  --glass: rgba(255,255,255,0.6);
+  font-family: 'Segoe UI', Roboto, system-ui, -apple-system, Arial;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background: linear-gradient(180deg, var(--bg), #fff);
+  color:#222;
+  min-height:100vh;
+  padding:28px;
+  display:flex;
+  justify-content:center;
+}
+.page{
+  width:100%;
+  max-width:900px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.hero{
+  background: linear-gradient(90deg, rgba(255,107,154,0.14), rgba(255,209,224,0.12));
+  padding:22px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,0.06);
+}
+.hero h1{ margin:6px 0 4px; font-size:28px; }
+.sub{ margin:0; color:var(--muted); }
+.container{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+.card{
+  background:white;
+  padding:18px;
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.04);
+  transition:transform .28s ease;
+}
+.card:hover{ transform: translateY(-6px) }
+.fun-btn{
+  background:linear-gradient(180deg,var(--accent),#ff4d84);
+  border:none;
+  color:white;
+  padding:12px 16px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:700;
+  box-shadow: 0 6px 18px rgba(255,107,154,0.18);
+  transition:transform .18s ease;
+}
+.fun-btn:hover{ transform:translateY(-4px) scale(1.02); }
+.photo-plate{ display:flex; gap:8px; }
+.photo{
+  background:linear-gradient(180deg,var(--accent-2),#fff);
+  padding:22px;
+  border-radius:10px;
+  font-size:28px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.04);
+}
+.msgs{
+  list-style:none;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.msgs li{
+  background:#fffefc;
+  padding:10px;
+  border-radius:10px;
+  box-shadow:0 6px 14px rgba(0,0,0,0.03);
+}
+.modal{
+  position:fixed; inset:0;
+  display:grid; place-items:center;
+  background:rgba(0,0,0,0);
+  pointer-events:none;
+  transition:background .25s ease;
+}
+.modal.visible{
+  pointer-events:auto;
+  background:rgba(0,0,0,0.48);
+}
+.modal-body{
+  background:white;
+  border-radius:12px;
+  padding:18px;
+  width:90%;
+  max-width:500px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .22s ease, transform .22s ease;
+}
+.modal.visible .modal-body{
+  opacity:1;
+  transform:translateY(0);
+}
+.close{
+  background:none;
+  border:none;
+  position:absolute;
+  right:14px;
+  top:14px;
+  font-size:20px;
+  cursor:pointer;
+}
+.big-emoji{ font-size:40px; margin-top:10px; }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header class="hero">
+  <h1>Hey Lavii — this one's for you 💖</h1>
+  <p class="sub">From Sachin — Don't be sad, laviii ☹️❤️🫂</p>
+</header>
+
+<div class="container">
+  
+  <section class="card">
+    <h2>Cute Buttons</h2>
+    <button class="fun-btn" id="loveBtn">Open Cute Note 💌</button>
+    <button class="fun-btn" id="jokeBtn">Funny Button 🤪</button>
+    <button class="fun-btn" id="hugBtn">Virtual Hug 🤗</button>
+  </section>
+
+  <section class="card">
+    <h2>Two Cuties Together</h2>
+    <div class="photo-plate">
+      <div class="photo">👩‍❤️‍👨</div>
+      <div class="photo">✨</div>
+      <div class="photo">🧿</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Short Messages</h2>
+    <ul class="msgs">
+      <li>You always shine the brightest ☀️</li>
+      <li>Your smile makes everything better 😄</li>
+      <li>More silly moments incoming 💫</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <small>Made with love by Sachin ❤️</small>
+</footer>
+
+<div id="modal" class="modal">
+  <div class="modal-body">
+    <button class="close" id="closeModal">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("modal");
+const modalContent = document.getElementById("modalContent");
+const closeModal = document.getElementById("closeModal");
+
+function show(html){
+  modalContent.innerHTML = html;
+  modal.classList.add("visible");
+}
+closeModal.onclick = ()=> modal.classList.remove("visible");
+modal.onclick = e => { if(e.target===modal) modal.classList.remove("visible") }
+
+document.getElementById("loveBtn").onclick = ()=>{
+  show("<h3>Love Note 💌</h3><p>Lavii, you mean the world to me. You're magic. ✨</p><p class='big-emoji'>❤️🫶</p>");
+};
+
+document.getElementById("jokeBtn").onclick = ()=>{
+  show("<h3>Funny Time 🤪</h3><p>Why don’t stars go to school? Because they already have *stellar* grades! 😂</p><p class='big-emoji'>🤪⭐</p>");
+};
+
+document.getElementById("hugBtn").onclick = ()=>{
+  show("<h3>Virtual Hug 🤗</h3><p>A warm, tight, soft hug just for you, Lavii 🫂</p><p class='big-emoji'>🤗💗</p>");
+};
+</script>
+
+</body>
+</html>
